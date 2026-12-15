@@ -1,10 +1,16 @@
+import { useState } from 'react'
+import { EmptyState } from './components/EmptyState'
 import { ErrorMessage } from './components/ErrorMessage'
 import { Loader } from './components/Loader'
+import { SearchBar } from './components/SearchBar'
 import { ShowGrid } from './components/ShowGrid'
+import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { useShows } from './hooks/useShows'
 
 function App() {
-  const { state, retry } = useShows()
+  const [query, setQuery] = useState('')
+  const debouncedQuery = useDebouncedValue(query, 400)
+  const { state, retry } = useShows(debouncedQuery)
 
   return (
     <div className="flex min-h-svh flex-col bg-slate-50">
@@ -15,9 +21,15 @@ function App() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <SearchBar value={query} onChange={setQuery} />
         {state.status === 'loading' && <Loader />}
         {state.status === 'error' && <ErrorMessage details={state.error} onRetry={retry} />}
-        {state.status === 'success' && <ShowGrid shows={state.shows} />}
+        {state.status === 'success' &&
+          (state.shows.length === 0 ? (
+            <EmptyState query={debouncedQuery.trim()} />
+          ) : (
+            <ShowGrid shows={state.shows} />
+          ))}
       </main>
 
       <footer className="border-t border-slate-200 bg-white">

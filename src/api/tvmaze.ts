@@ -1,14 +1,24 @@
 import type { Show } from '../types/show'
-import { normalizeShows } from './normalizeShows'
+import { normalizeSearchResults, normalizeShows } from './normalizeShows'
 
-const SHOWS_URL = 'https://api.tvmaze.com/shows?page=0'
+const API_URL = 'https://api.tvmaze.com'
+const SHOWS_URL = `${API_URL}/shows?page=0`
 
-export async function fetchShows(signal?: AbortSignal): Promise<Show[]> {
-  const response = await fetch(SHOWS_URL, { signal })
+async function requestJson(url: string, signal?: AbortSignal): Promise<unknown> {
+  const response = await fetch(url, { signal })
 
   if (!response.ok) {
     throw new Error(`TVmaze API responded with HTTP ${response.status}`)
   }
 
-  return normalizeShows(await response.json())
+  return response.json()
+}
+
+export async function fetchShows(signal?: AbortSignal): Promise<Show[]> {
+  return normalizeShows(await requestJson(SHOWS_URL, signal))
+}
+
+export async function searchShows(query: string, signal?: AbortSignal): Promise<Show[]> {
+  const url = `${API_URL}/search/shows?q=${encodeURIComponent(query)}`
+  return normalizeSearchResults(await requestJson(url, signal))
 }

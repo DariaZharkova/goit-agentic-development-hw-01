@@ -36,3 +36,13 @@ export function normalizeShows(data: unknown): Show[] {
 
   return data.map(toShow).filter((show): show is Show => show !== null)
 }
+
+export function normalizeSearchResults(data: unknown): Show[] {
+  if (!Array.isArray(data)) {
+    throw new Error('Unexpected response format from TVmaze API')
+  }
+
+  return data
+    .map((item) => (isRecord(item) ? toShow(item.show) : null))
+    .filter((show): show is Show => show !== null)
+}
