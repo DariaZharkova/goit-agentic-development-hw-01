@@ -1,4 +1,5 @@
-import type { Show } from '../types/show'
+import type { Show, ShowDetails } from '../types/show'
+import { normalizeShowDetails } from './normalizeShowDetails'
 import { normalizeSearchResults, normalizeShows } from './normalizeShows'
 
 const API_URL = 'https://api.tvmaze.com'
@@ -21,4 +22,9 @@ export async function fetchShows(signal?: AbortSignal): Promise<Show[]> {
 export async function searchShows(query: string, signal?: AbortSignal): Promise<Show[]> {
   const url = `${API_URL}/search/shows?q=${encodeURIComponent(query)}`
   return normalizeSearchResults(await requestJson(url, signal))
+}
+
+export async function fetchShowDetails(id: number, signal?: AbortSignal): Promise<ShowDetails> {
+  const url = `${API_URL}/shows/${id}?embed[]=cast&embed[]=seasons`
+  return normalizeShowDetails(await requestJson(url, signal))
 }

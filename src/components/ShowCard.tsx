@@ -3,14 +3,15 @@ import type { Show } from '../types/show'
 
 interface ShowCardProps {
   show: Show
+  onSelect: (id: number) => void
 }
 
-export function ShowCard({ show }: ShowCardProps) {
-  const { name, genres, rating, image } = show
+export function ShowCard({ show, onSelect }: ShowCardProps) {
+  const { id, name, genres, rating, image } = show
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-slate-200 transition hover:shadow-md dark:bg-slate-900 dark:ring-slate-800">
+    <article className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-slate-200 transition focus-within:ring-2 focus-within:ring-indigo-600 hover:shadow-md dark:bg-slate-900 dark:ring-slate-800 dark:focus-within:ring-indigo-400">
       <div className="aspect-210/295 w-full bg-slate-200 dark:bg-slate-800">
         {image && !imageFailed ? (
           <img
@@ -28,8 +29,14 @@ export function ShowCard({ show }: ShowCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-3">
-        <h2 className="line-clamp-2 text-sm font-semibold text-slate-900 sm:text-base dark:text-slate-100">
-          {name}
+        <h2 className="text-sm font-semibold text-slate-900 sm:text-base dark:text-slate-100">
+          <button
+            type="button"
+            onClick={() => onSelect(id)}
+            className="line-clamp-2 cursor-pointer text-left outline-none after:absolute after:inset-0"
+          >
+            {name}
+          </button>
         </h2>
 
         {genres.length > 0 ? (

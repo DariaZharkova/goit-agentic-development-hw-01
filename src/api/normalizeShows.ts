@@ -1,10 +1,10 @@
 import type { Show, ShowImage } from '../types/show'
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
-function toImage(value: unknown): ShowImage | null {
+export function toImage(value: unknown): ShowImage | null {
   if (!isRecord(value)) return null
   const { medium, original } = value
   if (typeof medium !== 'string' || medium === '') return null

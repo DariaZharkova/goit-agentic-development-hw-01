@@ -4,6 +4,7 @@ import { ErrorMessage } from './components/ErrorMessage'
 import { Loader } from './components/Loader'
 import { SearchBar } from './components/SearchBar'
 import { ShowGrid } from './components/ShowGrid'
+import { ShowModal } from './components/ShowModal'
 import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { useShows } from './hooks/useShows'
@@ -14,6 +15,7 @@ function App() {
   const debouncedQuery = useDebouncedValue(query, 400)
   const { state, retry } = useShows(debouncedQuery)
   const { theme, toggleTheme } = useTheme()
+  const [selectedShowId, setSelectedShowId] = useState<number | null>(null)
 
   return (
     <div className="flex min-h-svh flex-col bg-slate-50 dark:bg-slate-950">
@@ -31,10 +33,10 @@ function App() {
         {state.status === 'loading' && <Loader />}
         {state.status === 'error' && <ErrorMessage details={state.error} onRetry={retry} />}
         {state.status === 'success' &&
-          (state.shows.length === 0 ? (
+          (state.data.length === 0 ? (
             <EmptyState query={debouncedQuery.trim()} />
           ) : (
-            <ShowGrid shows={state.shows} />
+            <ShowGrid shows={state.data} onSelect={setSelectedShowId} />
           ))}
       </main>
 
@@ -61,6 +63,10 @@ function App() {
           .
         </p>
       </footer>
+
+      {selectedShowId !== null && (
+        <ShowModal showId={selectedShowId} onClose={() => setSelectedShowId(null)} />
+      )}
     </div>
   )
 }

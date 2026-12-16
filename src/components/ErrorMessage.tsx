@@ -1,16 +1,21 @@
 interface ErrorMessageProps {
+  message?: string
   details: string
   onRetry: () => void
 }
 
-export function ErrorMessage({ details, onRetry }: ErrorMessageProps) {
+export function ErrorMessage({
+  message = 'Could not load shows. Check your connection and try again.',
+  details,
+  onRetry,
+}: ErrorMessageProps) {
   return (
     <div
       role="alert"
       className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-6 text-center dark:border-red-900 dark:bg-red-950/40"
     >
       <p className="font-medium text-red-800 dark:text-red-200">
-        Could not load shows. Check your connection and try again.
+        {message}
       </p>
       <p className="text-xs text-red-600 dark:text-red-300">{details}</p>
       <button
