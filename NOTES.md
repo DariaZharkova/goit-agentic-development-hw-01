@@ -1,5 +1,7 @@
 # Notes
 
+Deployed site: https://goit-agentic-development-hw-01.vercel.app/
+
 ## Feature 1
 
 ### Prompt
